@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erix Rahmanto (@monsterroket) — Morning Brew &amp; Gravity Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              800: '#3e210e',
+              900: '#261307',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Fredoka', 'Plus Jakarta Sans', 'sans-serif'],
+          },
+          animation: {
+            'spin-slow': 'spin 9s linear infinite',
+            'float-slow': 'floatSlow 4.5s ease-in-out infinite',
+            'steam': 'steamRise 2.8s ease-out infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            steamRise: {
+              '0%': { transform: 'translateY(6px) scale(0.9)', opacity: '0' },
+              '45%': { opacity: '0.85' },
+              '100%': { transform: 'translateY(-28px) scale(1.2)', opacity: '0' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    body {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 35%, #d1fae5 78%, #a7f3d0 100%);
+      color: #261307;
+      overflow-x: hidden;
+    }
+
+    .sunrise-rays {
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.55) 0%, rgba(251, 146, 60, 0.25) 38%, rgba(16, 185, 129, 0) 70%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px -10px rgba(38, 19, 7, 0.12);
+    }
+
+    .gravity-orbit-ring {
+      border: 2px dashed rgba(5, 150, 105, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-amber-400 selection:text-espresso-900">
+
+  <!-- =======================================================================
+       1. MORNING NATURE SVG LANDSCAPE BACKDROP & CUSTOM WALLPAPER OVERLAY
+       ======================================================================= -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Custom Hero Wallpaper Overlay (diaktifkan saat user memilih foto sebagai background beranda) -->
+    <div id="customHeroBgLayer" class="absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-700"></div>
+    <div id="customHeroBgTint" class="absolute inset-0 bg-gradient-to-b from-amber-50/75 via-amber-100/65 to-emerald-100/80 opacity-0 transition-opacity duration-700"></div>
+
+    <!-- Sunburst Glow -->
+    <div class="sunrise-rays absolute -top-32 left-1/2 -translate-x-1/2 w-[140vw] h-[140vw] rounded-full opacity-70"></div>
+
+    <!-- Morning Mountain & Meadow SVG Silhouette -->
+    <svg class="absolute bottom-0 left-0 w-full h-56 sm:h-72 opacity-35" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#10b981" d="M0,224L80,202.7C160,181,320,139,480,149.3C640,160,800,224,960,229.3C1120,235,1280,181,1360,154.7L1440,128L1440,320L0,320Z"></path>
+      <path fill="#059669" d="M0,256L96,245.3C192,235,384,213,576,218.7C768,224,960,256,1152,250.7C1344,245,1440,203,1440,203L1440,320L0,320Z"></path>
+    </svg>
+  </div>
+
+  <!-- =======================================================================
+       2. FLOATING GLASS NAVBAR
+       ======================================================================= -->
+  <header class="sticky top-3 z-40 px-4 sm:px-6">
+    <nav class="max-w-6xl mx-auto glass-card rounded-3xl px-4 sm:px-6 py-3 border border-amber-300/70 flex items-center justify-between gap-3">
+      <!-- Brand Identity with Gravity Symbol -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-emerald-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <!-- Gravity Orbit SVG Icon -->
+          <svg class="w-7 h-7 animate-spin-slow" viewBox="0 0 36 36" fill="none">
+            <ellipse cx="18" cy="18" rx="14" ry="6" transform="rotate(-25 18 18)" stroke="currentColor" stroke-width="2" />
+            <ellipse cx="18" cy="18" rx="14" ry="6" transform="rotate(35 18 18)" stroke="currentColor" stroke-width="2" opacity="0.75" />
+            <circle cx="18" cy="18" r="4" fill="#fef08a" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-base sm:text-lg leading-tight text-espresso-900">
+            Erix Rahmanto
+          </div>
+          <div class="text-xs font-extrabold text-emerald-700 tracking-wide">
+            @monsterroket • Gravity Dev
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-bold text-espresso-800">
+        <a href="#hero" class="hover:text-amber-600 transition-colors">Beranda</a>
+        <a href="#morning-gallery" class="hover:text-amber-600 transition-colors">Galeri Pagi</a>
+        <a href="#gravity-lab" class="hover:text-amber-600 transition-colors">Gravity Lab</a>
+        <a href="#apps" class="hover:text-amber-600 transition-colors">Karya Aplikasi</a>
+        <a href="#guestbook" class="hover:text-amber-600 transition-colors">Ngopi Bareng</a>
+      </div>
+
+      <!-- Quick Upload & Brew Boost Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="openUploadZone()" class="px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer" title="Upload gambar ke beranda">
+          <i class="fa-solid fa-camera-retro"></i>
+          <span class="hidden sm:inline">Upload Foto</span>
+        </button>
+        <button id="brewBoostBtn" onclick="triggerBrewBoost()" class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-mug-hot animate-bounce"></i>
+          <span>Seduh Kopi!</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =======================================================================
+       3. MAIN CONTENT CONTAINER
+       ======================================================================= -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-20 space-y-12">
+
+    <!-- HERO SECTION: MORNING SUNRISE + COFFEE CUP + GRAVITY ORBIT -->
+    <section id="hero" class="glass-card rounded-3xl p-6 sm:p-10 border-2 border-amber-300/75">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Column: Energetic Morning Copy & CTA -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-emerald-100 border border-amber-300 text-xs font-extrabold text-espresso-900">
+            <span>☀️ Selamat Pagi &amp; Semangat Berkarya</span>
+            <span class="text-emerald-700">• #GravityVibes</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-espresso-900 leading-tight">
+            Ngopi Pagi, Udara Segar, &amp; Inovasi Kode Bersama
+            <span class="bg-gradient-to-r from-amber-600 via-orange-500 to-emerald-600 bg-clip-text text-transparent">
+              Erix Rahmanto
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-espresso-800/90 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Selamat datang di ruang kreatif digital <strong class="text-espresso-900 font-extrabold">@monsterroket</strong>!
+            Terinspirasi dari hangatnya secangkir kopi di tengah alam pagi yang cerah serta hukum <strong class="text-emerald-700 font-extrabold">Gravity</strong> yang menyatukan ide-ide liar menjadi aplikasi web bermanfaat.
+          </p>
+
+          <!-- Action CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+            <a href="#apps" class="px-6 py-3.5 rounded-2xl bg-espresso-900 hover:bg-espresso-800 text-amber-100 font-bold text-sm sm:text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center gap-2.5">
+              <i class="fa-solid fa-rocket text-amber-400"></i>
+              <span>Jelajahi 8 Aplikasi Karya</span>
+            </a>
+            <button onclick="openUploadZone()" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center gap-2 cursor-pointer">
+              <span>📸 Upload Foto Pagi / Karya</span>
+            </button>
+            <button onclick="cycleGravityMode()" class="px-5 py-3.5 rounded-2xl bg-white/90 hover:bg-white text-emerald-800 border-2 border-emerald-500/40 font-bold text-sm sm:text-base shadow-md hover:-translate-y-0.5 transition-all flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-atom text-emerald-600 animate-spin-slow"></i>
+              <span id="heroGravityLabel">Mode: Morning Breeze</span>
+            </button>
+          </div>
+
+          <!-- Custom Background Reset Banner (Muncul jika user pasang wallpaper custom) -->
+          <div id="activeBgBanner" class="hidden inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-amber-100/95 border border-amber-400 text-xs font-bold text-espresso-900 shadow-sm">
+            <span>🖼️ Background beranda menggunakan foto pilihanmu</span>
+            <button onclick="resetHeroBackground()" class="px-2.5 py-1 rounded-lg bg-espresso-900 text-amber-200 hover:bg-espresso-800 cursor-pointer">
+              Kembalikan Alam Pagi
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Morning Coffee Cup + Gravity Orbit Visual -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div onclick="triggerBrewBoost()" title="Klik cangkir kopi untuk menambah energi seduhan!" class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center cursor-pointer group select-none">
+            <!-- Gravity Orbit Rings -->
+            <div class="absolute inset-2 rounded-full gravity-orbit-ring animate-spin-slow"></div>
+            <div class="absolute inset-7 rounded-full border-2 border-amber-400/50 rotate-45"></div>
+
+            <!-- Orbiting Planets / Badges -->
+            <div class="absolute -top-1 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-md animate-float-slow">
+              🪐 Gravity Core
+            </div>
+            <div class="absolute bottom-2 left-2 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold shadow-md">
+              ⚡ @monsterroket
+            </div>
+            <div class="absolute bottom-2 right-2 px-3 py-1 rounded-full bg-espresso-900 text-amber-200 text-xs font-extrabold shadow-md" id="coffeeCupCounter">
+              1 Cangkir
+            </div>
+
+            <!-- Interactive Steaming Morning Coffee Cup SVG -->
+            <div class="relative z-10 w-44 h-44 rounded-full bg-gradient-to-br from-amber-100 via-orange-100 to-emerald-100 shadow-inner border-4 border-white flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
+              <!-- Rising Steam Paths -->
+              <div class="flex gap-2.5 -mb-1">
+                <span class="w-1.5 h-6 rounded-full bg-amber-600/40 animate-steam"></span>
+                <span class="w-1.5 h-8 rounded-full bg-orange-500/50 animate-steam" style="animation-delay: 0.5s"></span>
+                <span class="w-1.5 h-6 rounded-full bg-amber-600/40 animate-steam" style="animation-delay: 1s"></span>
+              </div>
+              <!-- Coffee Mug Illustration -->
+              <svg class="w-28 h-24 drop-shadow-md" viewBox="0 0 120 100" fill="none">
+                <!-- Saucer -->
+                <ellipse cx="56" cy="86" rx="44" ry="8" fill="#d97706" />
+                <ellipse cx="56" cy="84" rx="38" ry="6" fill="#fef3c7" />
+                <!-- Cup Handle -->
+                <path d="M84 36 C104 36, 104 66, 82 66" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+                <!-- Cup Body -->
+                <path d="M24 30 H88 V56 C88 73, 74 83, 56 83 C38 83, 24 73, 24 56 Z" fill="#ffffff" />
+                <!-- Coffee Liquid Top -->
+                <ellipse cx="56" cy="30" rx="32" ry="8" fill="#451a03" />
+                <!-- Latte Art Heart / Gravity Swirl -->
+                <path d="M56 33 C51 28, 45 30, 56 36 C67 30, 61 28, 56 33 Z" fill="#fde68a" />
+              </svg>
+              <span class="text-[11px] font-extrabold text-espresso-900 mt-1">Klik Cangkir Kopi!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. MORNING GALLERY & INTERACTIVE PHOTO UPLOAD SECTION
+         ======================================================================= -->
+    <section id="morning-gallery" class="space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-emerald-400/55 space-y-6">
+        <!-- Section Header + JSON Backup/Restore Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-images text-emerald-600"></i>
+              <span>Galeri &amp; Momen Pagi • @monsterroket</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso-900">
+              Pajang Aneka Gambar Keren di <span class="text-emerald-600">Beranda</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-espresso-800/85 font-medium mt-1">
+              Upload foto pemandangan alam pagi, secangkir kopi favorit, atau tangkapan layar karyamu—otomatis tersimpan &amp; tampil di beranda!
+            </p>
+          </div>
+
+          <!-- Gallery Tools (Toggle Upload Box, Export JSON, Import JSON) -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleUploadDrawer()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Upload Gambar Baru</span>
+            </button>
+            <button onclick="exportGalleryJSON()" class="px-3.5 py-2.5 rounded-xl bg-white/90 hover:bg-amber-50 text-espresso-900 border border-amber-300 font-bold text-xs shadow-sm flex items-center gap-1.5 cursor-pointer" title="Backup galeri ke file JSON">
+              <i class="fa-solid fa-download text-amber-600"></i>
+              <span>Backup JSON</span>
+            </button>
+            <label class="px-3.5 py-2.5 rounded-xl bg-white/90 hover:bg-emerald-50 text-espresso-900 border border-emerald-300 font-bold text-xs shadow-sm flex items-center gap-1.5 cursor-pointer" title="Restore galeri dari file JSON">
+              <i class="fa-solid fa-upload text-emerald-600"></i>
+              <span>Restore JSON</span>
+              <input type="file" id="restoreJsonInput" accept="application/json" onchange="importGalleryJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Interactive Drag & Drop Upload Zone -->
+        <div id="uploadDropZone" class="rounded-2xl border-2 border-dashed border-emerald-500/70 bg-gradient-to-br from-amber-50/90 via-white/90 to-emerald-50/90 p-5 sm:p-6 transition-all">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <!-- Left: Caption & Tag Inputs before/during upload -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-espresso-900 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span>Detail Foto Sebelum Upload (Opsional)</span>
+              </div>
+              <input type="text" id="uploadCaptionInput" placeholder="Judul / caption singkat (misal: Kopi Tubruk &amp; Embun Pagi)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-300 focus:outline-none focus:border-emerald-500 text-xs sm:text-sm font-semibold text-espresso-900" />
+              <div class="flex flex-wrap gap-1.5" id="uploadTagSelector">
+                <button type="button" onclick="selectUploadTag('Alam Pagi')" class="upload-tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm cursor-pointer">🌿 Alam Pagi</button>
+                <button type="button" onclick="selectUploadTag('Ngopi')" class="upload-tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-espresso-800 border border-amber-200 hover:bg-amber-100 cursor-pointer">☕ Ngopi</button>
+                <button type="button" onclick="selectUploadTag('Ngoding')" class="upload-tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-espresso-800 border border-amber-200 hover:bg-amber-100 cursor-pointer">💻 Ngoding</button>
+                <button type="button" onclick="selectUploadTag('Karya')" class="upload-tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-espresso-800 border border-amber-200 hover:bg-amber-100 cursor-pointer">🚀 Karya</button>
+              </div>
+            </div>
+
+            <!-- Right: Drag & Drop File Picker Area -->
+            <div class="lg:col-span-7">
+              <label for="galleryFileInput" id="dropAreaLabel" class="flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-white/80 hover:bg-amber-50/90 border border-amber-300 cursor-pointer transition-all group">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-emerald-600 text-white flex items-center justify-center text-2xl shadow-md mb-3 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-image"></i>
+                </div>
+                <p class="font-display font-bold text-sm sm:text-base text-espresso-900">
+                  Klik untuk pilih banyak gambar sekaligus atau <span class="text-emerald-600 underline">Drag &amp; Drop</span> ke sini
+                </p>
+                <p class="text-xs text-espresso-800/75 font-medium mt-1">
+                  Mendukung JPG, PNG, WEBP • Otomatis dikompresi ringan &amp; langsung muncul di beranda
+                </p>
+                <input type="file" id="galleryFileInput" accept="image/*" multiple onchange="handleGalleryFiles(this.files)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Filter Pills & Counter -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap gap-2" id="galleryFilterTabs">
+            <button onclick="filterGallery('Semua')" class="gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-espresso-900 text-amber-200 shadow cursor-pointer">Semua Foto</button>
+            <button onclick="filterGallery('Alam Pagi')" class="gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/85 text-espresso-800 hover:bg-amber-100 cursor-pointer">🌿 Alam Pagi</button>
+            <button onclick="filterGallery('Ngopi')" class="gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/85 text-espresso-800 hover:bg-amber-100 cursor-pointer">☕ Ngopi</button>
+            <button onclick="filterGallery('Ngoding')" class="gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/85 text-espresso-800 hover:bg-amber-100 cursor-pointer">💻 Ngoding</button>
+            <button onclick="filterGallery('Karya')" class="gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/85 text-espresso-800 hover:bg-amber-100 cursor-pointer">🚀 Karya</button>
+          </div>
+          <span id="galleryCountBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+            4 Gambar di Beranda
+          </span>
+        </div>
+
+        <!-- Dynamic Gallery Cards Container -->
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Gallery Cards Injected Dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. INTERACTIVE GRAVITY LAB PLAYGROUND
+         ======================================================================= -->
+    <section id="gravity-lab" class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-amber-300/70 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-2">
+            <i class="fa-solid fa-atom"></i> SIMBOL GRAVITY • @MONSTERROKET
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso-900">
+            Playground Gravitasi &amp; Partikel Pagi
+          </h2>
+          <p id="gravityModeStatus" class="text-xs sm:text-sm text-espresso-800/85 font-medium mt-1">
+            Angin pagi sepoi-sepoi menerbangkan aroma kopi &amp; daun segar.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setGravityMode(0)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">
+            🍃 Morning Breeze
+          </button>
+          <button onclick="setGravityMode(1)" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">
+            🪐 Zero-G Float
+          </button>
+          <button onclick="setGravityMode(2)" class="px-4 py-2 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-amber-200 font-bold text-xs sm:text-sm shadow cursor-pointer">
+            🧲 Gravity Pull
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Canvas Container -->
+      <div class="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden bg-gradient-to-r from-amber-100/85 via-white/75 to-emerald-100/85 border border-amber-300/80">
+        <canvas id="gravityCanvas" class="w-full h-full block"></canvas>
+        <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-bold text-espresso-800/75 pointer-events-none">
+          <span>Simulasi Fisika Ringan • Erix Rahmanto</span>
+          <span>@monsterroket Gravity Engine</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. ETALASE 8 APLIKASI KARYA ERIX RAHMANTO (@MONSTERROKET)
+         ======================================================================= -->
+    <section id="apps" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-200/80 text-espresso-900 text-xs font-extrabold mb-2">
+            <i class="fa-solid fa-code text-emerald-700"></i> PORTOFOLIO KARYA DIGITAL
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso-900">
+            Aplikasi Buatan <span class="text-amber-600">Erix Rahmanto</span> (@monsterroket)
+          </h2>
+          <p class="text-xs sm:text-sm text-espresso-800/85 font-medium mt-1">
+            Solusi digital cepat, ringan, dan siap pakai untuk bisnis, kedai kopi, klinik, desa, hingga komunitas.
+          </p>
+        </div>
+
+        <!-- App Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="appCategoryFilters">
+          <button onclick="filterApps('Semua')" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-espresso-900 text-amber-200 shadow cursor-pointer">Semua (8)</button>
+          <button onclick="filterApps('Bisnis &amp; Kasir')" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/85 text-espresso-800 hover:bg-amber-100 cursor-pointer">Bisnis &amp; Kasir</button>
+          <button onclick="filterApps('F&amp;B &amp; Kopi')" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/85 text-espresso-800 hover:bg-amber-100 cursor-pointer">F&amp;B &amp; Kopi</button>
+          <button onclick="filterApps('Produktivitas')" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/85 text-espresso-800 hover:bg-amber-100 cursor-pointer">Produktivitas</button>
+        </div>
+      </div>
+
+      <!-- Apps Grid -->
+      <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Apps injected via JS -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. NGOPI BARENG / CATATAN PAGI GUESTBOOK
+         ======================================================================= -->
+    <section id="guestbook" class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-emerald-400/50">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+            ☕ MEJA NGOPI PAGI
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso-900">
+            Titip Salam &amp; Pesan Pagi Untuk <span class="text-emerald-600">@monsterroket</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-espresso-800/85 font-medium">
+            Lagi ngopi apa pagi ini? Tinggalkan jejak semangatmu di papan sapaan Erix Rahmanto!
+          </p>
+
+          <form onsubmit="addMorningNote(event)" class="space-y-3">
+            <input type="text" id="guestNameInput" placeholder="Namamu / Akun Sosmed..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-semibold focus:outline-none focus:border-emerald-500" />
+            <select id="guestCoffeeInput" class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-semibold focus:outline-none focus:border-emerald-500">
+              <option value="Kopi Tubruk Hitam">☕ Kopi Tubruk Hitam</option>
+              <option value="Cappuccino Hangat">🥛 Cappuccino Hangat</option>
+              <option value="Es Kopi Susu Gula Aren">🧊 Es Kopi Susu Gula Aren</option>
+              <option value="V60 Arabika Pagi">🌿 V60 Arabika Pagi</option>
+            </select>
+            <textarea id="guestMessageInput" rows="3" placeholder="Tulis pesan semangat pagi atau feedback karya aplikasi..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-semibold focus:outline-none focus:border-emerald-500"></textarea>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-600 hover:from-amber-600 hover:to-emerald-700 text-white font-bold text-sm shadow-md cursor-pointer">
+              🚀 Kirim Salam Pagi
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-espresso-800">
+            Catatan Terbaru di Meja Kopi
+          </div>
+          <div id="notesList" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+            <!-- Notes injected via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       8. FOOTER
+       ======================================================================= -->
+  <footer class="relative z-10 border-t border-amber-300/70 bg-white/70 backdrop-blur-md py-6 px-4 text-center">
+    <p class="font-display font-bold text-sm sm:text-base text-espresso-900">
+      Dibuat dengan ☕ Kopi Pagi &amp; 🪐 Gravity oleh <span class="text-emerald-700">Erix Rahmanto</span> (<span class="text-amber-600">@monsterroket</span>)
+    </p>
+    <p class="text-xs text-espresso-800/75 mt-1">
+      Fresh Morning Nature Edition • Semua foto yang diunggah tersimpan aman di browser lokalmu.
+    </p>
+  </footer>
+
+  <!-- =======================================================================
+       9. TOAST NOTIFICATION & LIGHTBOX PREVIEW MODAL
+       ======================================================================= -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="px-5 py-3 rounded-2xl bg-espresso-900 text-amber-200 font-bold text-sm shadow-xl border border-amber-400/50 flex items-center gap-2.5">
+      <span id="toastIcon">☕</span>
+      <span id="toastText">Kopi pagi diseduh!</span>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX PREVIEW MODAL UNTUK GALERI GAMBAR -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-900/85 backdrop-blur-md">
+    <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-300 flex flex-col">
+      <!-- Top Bar -->
+      <div class="px-5 py-3.5 bg-espresso-900 text-amber-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 truncate">
+          <span id="lbTagBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0">Alam Pagi</span>
+          <h3 id="lbCaption" class="font-display font-bold text-sm sm:text-base truncate">Judul Foto</h3>
+        </div>
+        <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center cursor-pointer shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Image Display with Prev / Next Navigation -->
+      <div class="relative bg-stone-950 flex items-center justify-center min-h-[260px] max-h-[68vh] overflow-hidden">
+        <button onclick="navigateLightbox(-1)" class="absolute left-3 z-10 w-10 h-10 rounded-full bg-black/55 hover:bg-amber-500 text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer" title="Foto Sebelumnya">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img id="lbImage" src="" alt="Preview Galeri" class="max-h-[68vh] w-auto object-contain select-none" />
+        <button onclick="navigateLightbox(1)" class="absolute right-3 z-10 w-10 h-10 rounded-full bg-black/55 hover:bg-amber-500 text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer" title="Foto Berikutnya">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <div class="px-5 py-3.5 bg-amber-50 flex flex-wrap items-center justify-between gap-3">
+        <span id="lbMetaInfo" class="text-xs font-bold text-espresso-800">Diunggah oleh Erix Rahmanto (@monsterroket)</span>
+        <div class="flex items-center gap-2">
+          <button id="lbSetBgBtn" onclick="setLightboxAsHeroBg()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-panorama"></i>
+            <span>Jadikan Background Beranda</span>
+          </button>
+          <button onclick="closeLightbox()" class="px-4 py-2 rounded-xl bg-espresso-900 text-amber-200 font-bold text-xs cursor-pointer">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       10. APPLICATION LOGIC & INTERACTIVE CONTROLLERS
+       ======================================================================= -->
+  <script>
+    // Helper sanitasi teks untuk mencegah XSS pada caption, tag, maupun catatan tamu
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // -------------------------------------------------------------------------
+    // A. TOAST NOTIFICATION
+    // -------------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(icon, text) {
+      const box = document.getElementById('toastBox');
+      const iconEl = document.getElementById('toastIcon');
+      const textEl = document.getElementById('toastText');
+      if (!box) return;
+      if (iconEl) iconEl.textContent = icon;
+      if (textEl) textEl.textContent = text;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      box.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+        box.classList.remove('translate-y-0', 'opacity-100');
+      }, 3200);
+    }
+
+    // -------------------------------------------------------------------------
+    // B. DATA & RENDERER 8 APLIKASI KARYA ERIX RAHMANTO (@MONSTERROKET)
+    // -------------------------------------------------------------------------
+    const APPS_DATA = [
+      {
+        id: 'roket-pos',
+        title: 'Roket Monster POS',
+        category: 'Bisnis & Kasir',
+        badge: 'Kasir Kilat',
+        color: 'from-amber-500 to-orange-600',
+        icon: 'fa-rocket',
+        desc: 'Sistem kasir retail & UMKM super responsif dengan manajemen stok otomatis dan laporan harian real-time.',
+        demoMetric: 'Transaksi rata-rata 2.4 detik • Multi-outlet siap pakai'
+      },
+      {
+        id: 'kopikita-pos',
+        title: 'KopiKita POS',
+        category: 'F&B & Kopi',
+        badge: 'Coffee Shop',
+        color: 'from-amber-700 to-yellow-600',
+        icon: 'fa-mug-hot',
+        desc: 'Aplikasi Point of Sale khusus kedai kopi & kafe lengkap dengan kustomisasi level gula, es, dan antrean barista.',
+        demoMetric: '120+ Cup tersaji pagi ini • Integrasi struk thermal'
+      },
+      {
+        id: 'sirab-sidasejo',
+        title: 'SI-RAB & SIDA SEJO',
+        category: 'Pemerintahan & Desa',
+        badge: 'E-Gov Desa',
+        color: 'from-emerald-600 to-teal-700',
+        icon: 'fa-landmark',
+        desc: 'Sistem informasi Rencana Anggaran Biaya (RAB) dan administrasi pelayanan desa terpadu yang transparan.',
+        demoMetric: 'Akurasi kalkulasi RAB 100% • Ekspor format resmi'
+      },
+      {
+        id: 'teguhcare-clinic',
+        title: 'TeguhCare Clinic',
+        category: 'Kesehatan',
+        badge: 'Rekam Medis',
+        color: 'from-teal-500 to-cyan-600',
+        icon: 'fa-heart-pulse',
+        desc: 'Manajemen klinik pratama & apotek mulai dari pendaftaran pasien, rekam medis digital, hingga resep obat.',
+        demoMetric: 'Antrean pasien digital • Kontrol stok farmasi'
+      },
+      {
+        id: 'litesheet-pro',
+        title: 'LiteSheet Pro',
+        category: 'Produktivitas',
+        badge: 'Web Spreadsheet',
+        color: 'from-green-600 to-emerald-700',
+        icon: 'fa-table-cells',
+        desc: 'Spreadsheet ringan berbasis web dengan dukungan formula cepat, ekspor CSV/JSON, dan mode offline instan.',
+        demoMetric: 'Ringan < 150KB • Kalkulasi ribuan baris tanpa lag'
+      },
+      {
+        id: 'siabsen-pro',
+        title: 'SiAbsenPro',
+        category: 'Produktivitas',
+        badge: 'Presensi GPS',
+        color: 'from-indigo-600 to-blue-600',
+        icon: 'fa-user-check',
+        desc: 'Aplikasi presensi pegawai & sekolah modern dengan validasi radius lokasi, rekap keterlambatan, dan izin online.',
+        demoMetric: 'Validasi GPS real-time • Rekap bulanan 1-klik'
+      },
+      {
+        id: 'rekap-pasgar',
+        title: 'Rekap Pasgar & Logistik',
+        category: 'Bisnis & Kasir',
+        badge: 'Distribusi',
+        color: 'from-orange-500 to-red-600',
+        icon: 'fa-boxes-stacked',
+        desc: 'Pencatatan distribusi logistik, surat jalan, dan rekapitulasi barang masuk-keluar untuk operasional lapangan.',
+        demoMetric: 'Pelacakan muatan & selisih stok otomatis'
+      },
+      {
+        id: 'keluargakita-social',
+        title: 'KeluargaKita Social',
+        category: 'Komunitas',
+        badge: 'Jejaring Hangat',
+        color: 'from-pink-500 to-amber-500',
+        icon: 'fa-people-roof',
+        desc: 'Platform berbagi momen, silsilah, dan agenda kumpul keluarga besar yang privat, hangat, dan ramah semua usia.',
+        demoMetric: 'Album kenangan privat • Pengingat hari spesial'
+      }
+    ];
+
+    function filterApps(category) {
+      document.querySelectorAll('.app-filter-btn').forEach(btn => {
+        const isMatch = (category === 'Semua' && btn.textContent.includes('Semua')) || btn.textContent.trim() === category;
+        btn.className = isMatch
+          ? 'app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-espresso-900 text-amber-200 shadow cursor-pointer'
+          : 'app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/85 text-espresso-800 hover:bg-amber-100 cursor-pointer';
+      });
+      renderApps(category);
+    }
+
+    function renderApps(category = 'Semua') {
+      const grid = document.getElementById('appsGrid');
+      if (!grid) return;
+
+      const filtered = category === 'Semua'
+        ? APPS_DATA
+        : APPS_DATA.filter(app => app.category === category);
+
+      grid.innerHTML = filtered.map(app => `
+        <div class="glass-card rounded-3xl p-5 border border-amber-200/80 hover:border-emerald-400 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${app.color} text-white flex items-center justify-center text-xl shadow-md group-hover:scale-110 transition-transform">
+                <i class="fa-solid ${app.icon}"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-espresso-900 text-xs font-extrabold">
+                ${escapeHtml(app.badge)}
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-espresso-900 group-hover:text-emerald-700 transition-colors">
+              ${escapeHtml(app.title)}
+            </h3>
+            <p class="text-xs font-bold text-amber-700 mt-0.5">${escapeHtml(app.category)} • @monsterroket</p>
+            <p class="text-xs sm:text-sm text-espresso-800/85 mt-2.5 leading-relaxed">
+              ${escapeHtml(app.desc)}
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-amber-200/70 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-emerald-800 truncate">${escapeHtml(app.demoMetric)}</span>
+            <button onclick="openAppPreview('${app.id}')" class="px-3.5 py-1.5 rounded-xl bg-espresso-900 hover:bg-emerald-600 text-amber-100 hover:text-white text-xs font-bold transition-colors shrink-0 cursor-pointer">
+              Coba Demo
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openAppPreview(appId) {
+      const app = APPS_DATA.find(item => item.id === appId);
+      if (!app) return;
+      showToast('🚀', `${app.title}: ${app.demoMetric}`);
+    }
+
+    // -------------------------------------------------------------------------
+    // C. GRAVITY ENGINE & MORNING BREW INTERACTIONS
+    // -------------------------------------------------------------------------
+    const GRAVITY_MODES = [
+      { name: 'Morning Breeze', label: 'Mode: Morning Breeze', icon: '🍃', desc: 'Angin pagi sepoi-sepoi menerbangkan aroma kopi & daun segar.' },
+      { name: 'Zero-G Float', label: 'Mode: Zero-G Float', icon: '🪐', desc: 'Gravitasi nol! Semua elemen melayang bebas di orbit @monsterroket.' },
+      { name: 'Gravity Pull', label: 'Mode: Gravity Pull', icon: '🧲', desc: 'Tarikan gravitasi kuat menyatukan fokus ngoding pagi.' }
+    ];
+    let currentGravityIdx = 0;
+
+    function cycleGravityMode() {
+      setGravityMode((currentGravityIdx + 1) % GRAVITY_MODES.length);
+    }
+
+    function setGravityMode(index) {
+      if (GRAVITY_MODES[index]) {
+        currentGravityIdx = index;
+        const mode = GRAVITY_MODES[currentGravityIdx];
+        const heroLabel = document.getElementById('heroGravityLabel');
+        const labLabel = document.getElementById('gravityModeStatus');
+        if (heroLabel) heroLabel.textContent = mode.label;
+        if (labLabel) labLabel.textContent = mode.desc;
+        showToast(mode.icon, `${mode.label} diaktifkan!`);
+      }
+    }
+
+    let brewCount = 1;
+    function triggerBrewBoost() {
+      brewCount++;
+      const counterEl = document.getElementById('coffeeCupCounter');
+      if (counterEl) counterEl.textContent = `${brewCount} Cangkir`;
+      showToast('☕', `Seduhan ke-${brewCount} siap! Energi ngoding @monsterroket +100%!`);
+    }
+
+    // -------------------------------------------------------------------------
+    // D. GUESTBOOK / CATATAN NGOPI BARENG (LOCALSTORAGE)
+    // -------------------------------------------------------------------------
+    const NOTES_STORAGE_KEY = 'monsterroket_morning_notes_v1';
+
+    function getSavedNotes() {
+      try {
+        const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) {}
+      return [
+        {
+          name: 'Erix Rahmanto (@monsterroket)',
+          coffee: 'Espresso Pagi',
+          message: 'Selamat pagi! Mari seduh kopi terbaikmu dan bangun karya digital yang bermanfaat.',
+          time: 'Pagi Ini'
+        }
+      ];
+    }
+
+    function loadNotes() {
+      const listEl = document.getElementById('notesList');
+      if (!listEl) return;
+      const notes = getSavedNotes();
+      listEl.innerHTML = notes.map(note => `
+        <div class="p-4 rounded-2xl bg-white/85 border border-amber-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-display font-bold text-sm text-espresso-900">${escapeHtml(note.name)}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">☕ ${escapeHtml(note.coffee || 'Kopi Pagi')}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-espresso-800/90">${escapeHtml(note.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    function addMorningNote(event) {
+      if (event) event.preventDefault();
+      const nameInput = document.getElementById('guestNameInput');
+      const coffeeInput = document.getElementById('guestCoffeeInput');
+      const msgInput = document.getElementById('guestMessageInput');
+      if (!msgInput || !msgInput.value.trim()) {
+        showToast('⚠️', 'Tulis pesan pagimu terlebih dahulu ya!');
+        return;
+      }
+      const notes = getSavedNotes();
+      notes.unshift({
+        name: (nameInput && nameInput.value.trim()) || 'Sobat Pagi',
+        coffee: (coffeeInput && coffeeInput.value) || 'Kopi Tubruk',
+        message: msgInput.value.trim(),
+        time: 'Baru saja'
+      });
+      try {
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+      } catch (e) {}
+      if (msgInput) msgInput.value = '';
+      loadNotes();
+      showToast('✍️', 'Salam pagi berhasil dikirim ke meja kopi!');
+    }
+
+    // -------------------------------------------------------------------------
+    // E. GRAVITY PARTICLE CANVAS LOOP
+    // -------------------------------------------------------------------------
+    function animateLoop() {
+      const canvas = document.getElementById('gravityCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement
+          ? canvas.parentElement.getBoundingClientRect()
+          : { width: window.innerWidth, height: 256 };
+        canvas.width = rect.width || window.innerWidth;
+        canvas.height = rect.height || 256;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const icons = ['☕', '🌿', '🚀', '✨', '🪐', '🍃'];
+      const particles = Array.from({ length: 18 }, (_, i) => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: (Math.random() - 0.5) * 1.4,
+        size: 16 + Math.random() * 12,
+        symbol: icons[i % icons.length]
+      }));
+
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          if (currentGravityIdx === 0) {
+            p.vx += 0.015;
+            p.vy += Math.sin(Date.now() * 0.002 + p.x * 0.01) * 0.02;
+          } else if (currentGravityIdx === 1) {
+            p.vx *= 0.995;
+            p.vy *= 0.995;
+          } else {
+            const dx = canvas.width / 2 - p.x;
+            const dy = canvas.height / 2 - p.y;
+            p.vx += dx * 0.0004;
+            p.vy += dy * 0.0004;
+          }
+
+          p.vx = Math.max(-3, Math.min(3, p.vx));
+          p.vy = Math.max(-3, Math.min(3, p.vy));
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < -20) p.x = canvas.width + 20;
+          if (p.x > canvas.width + 20) p.x = -20;
+          if (p.y < -20) p.y = canvas.height + 20;
+          if (p.y > canvas.height + 20) p.y = -20;
+
+          ctx.font = `${p.size}px sans-serif`;
+          ctx.fillText(p.symbol, p.x, p.y);
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // -------------------------------------------------------------------------
+    // F. GALERI & UPLOAD GAMBAR INTERAKTIF DI BERANDA (@monsterroket Gallery)
+    // -------------------------------------------------------------------------
+    const GALLERY_STORAGE_KEY = 'monsterroket_morning_gallery_v1';
+    const HERO_BG_STORAGE_KEY = 'monsterroket_custom_hero_bg_v1';
+    let selectedUploadTag = 'Alam Pagi';
+    let activeGalleryFilter = 'Semua';
+    let currentLightboxIndex = 0;
+    let filteredGalleryCache = [];
+
+    const DEFAULT_GALLERY_ITEMS = [
+      {
+        id: 'default-1',
+        caption: 'Sunrise Gunung & Embun Pagi',
+        tag: 'Alam Pagi',
+        date: 'Koleksi Pagi',
+        src: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#fdba74"/><stop offset="100%" stop-color="#6ee7b7"/></linearGradient></defs><rect width="800" height="500" fill="url(#sky)"/><circle cx="400" cy="230" r="85" fill="#fffbeb" opacity="0.9"/><path d="M0 370 Q200 220 420 350 T800 310 L800 500 L0 500 Z" fill="#059669"/><path d="M0 420 Q280 310 540 410 T800 380 L800 500 L0 500 Z" fill="#064e3b"/></svg>`)
+      },
+      {
+        id: 'default-2',
+        caption: 'Secangkir Espresso Sebelum Ngoding',
+        tag: 'Ngopi',
+        date: 'Koleksi Pagi',
+        src: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#fef3c7"/><circle cx="400" cy="260" r="150" fill="#fff"/><circle cx="400" cy="260" r="120" fill="#451a03"/><circle cx="380" cy="240" r="55" fill="#92400e" opacity="0.55"/><path d="M545 220 Q600 220 600 265 Q600 310 545 310" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/></svg>`)
+      },
+      {
+        id: 'default-3',
+        caption: 'Workspace Gravity @monsterroket',
+        tag: 'Ngoding',
+        date: 'Koleksi Pagi',
+        src: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#1e1b4b"/><rect x="170" y="95" width="460" height="270" rx="22" fill="#0f172a" stroke="#f59e0b" stroke-width="6"/><circle cx="400" cy="230" r="52" fill="none" stroke="#34d399" stroke-width="5"/><circle cx="400" cy="230" r="16" fill="#fbbf24"/><rect x="120" y="380" width="560" height="24" rx="12" fill="#cbd5e1"/></svg>`)
+      },
+      {
+        id: 'default-4',
+        caption: 'Ekosistem Aplikasi Karya Erix Rahmanto',
+        tag: 'Karya',
+        date: 'Koleksi Pagi',
+        src: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="800" height="500" fill="url(#bg)"/><rect x="160" y="130" width="480" height="240" rx="28" fill="#ffffff" opacity="0.92"/><text x="400" y="245" font-family="sans-serif" font-weight="bold" font-size="34" fill="#2c1608" text-anchor="middle">@monsterroket</text><text x="400" y="290" font-family="sans-serif" font-size="20" fill="#059669" text-anchor="middle">Gravity • Coffee • Code</text></svg>`)
+      }
+    ];
+
+    function getGalleryItems() {
+      try {
+        const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
+        if (!raw) return [...DEFAULT_GALLERY_ITEMS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_GALLERY_ITEMS];
+      } catch (e) {
+        return [...DEFAULT_GALLERY_ITEMS];
+      }
+    }
+
+    function saveGalleryItems(items) {
+      try {
+        localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {
+        showToast('⚠️', 'Penyimpanan penuh! Hapus beberapa foto lama atau backup JSON.');
+      }
+    }
+
+    function initGalleryFeature() {
+      try {
+        const savedBg = localStorage.getItem(HERO_BG_STORAGE_KEY);
+        if (savedBg) applyHeroBackground(savedBg, false);
+      } catch (e) {}
+
+      const dropZone = document.getElementById('uploadDropZone');
+      if (dropZone) {
+        ['dragenter', 'dragover'].forEach(evtName => {
+          dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.add('ring-4', 'ring-amber-400', 'scale-[1.01]');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach(evtName => {
+          dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.remove('ring-4', 'ring-amber-400', 'scale-[1.01]');
+          });
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files.length > 0) handleGalleryFiles(files);
+        });
+      }
+
+      renderGallery('Semua');
+    }
+
+    function openUploadZone() {
+      const section = document.getElementById('morning-gallery');
+      const zone = document.getElementById('uploadDropZone');
+      if (zone) zone.classList.remove('hidden');
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        const captionInput = document.getElementById('uploadCaptionInput');
+        if (captionInput) captionInput.focus();
+      }, 450);
+    }
+
+    function toggleUploadDrawer() {
+      const zone = document.getElementById('uploadDropZone');
+      if (zone) zone.classList.toggle('hidden');
+    }
+
+    function selectUploadTag(tag) {
+      selectedUploadTag = tag;
+      document.querySelectorAll('.upload-tag-btn').forEach(btn => {
+        if (btn.textContent.includes(tag)) {
+          btn.className = 'upload-tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm cursor-pointer';
+        } else {
+          btn.className = 'upload-tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-espresso-800 border border-amber-200 hover:bg-amber-100 cursor-pointer';
+        }
+      });
+    }
+
+    function compressImageFile(file, maxWidth = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleGalleryFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+      if (files.length === 0) {
+        showToast('⚠️', 'Pilih file gambar yang valid (JPG, PNG, WEBP).');
+        return;
+      }
+
+      const captionInput = document.getElementById('uploadCaptionInput');
+      const customCaption = captionInput ? captionInput.value.trim() : '';
+      const currentItems = getGalleryItems();
+      const todayLabel = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      let addedCount = 0;
+      for (const file of files) {
+        try {
+          const compressedDataUrl = await compressImageFile(file);
+          const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+          currentItems.unshift({
+            id: 'img-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            caption: customCaption || cleanName || 'Momen Pagi @monsterroket',
+            tag: selectedUploadTag,
+            date: todayLabel,
+            src: compressedDataUrl
+          });
+          addedCount++;
+        } catch (err) {
+          console.error('Gagal memproses gambar:', err);
+        }
+      }
+
+      if (addedCount > 0) {
+        saveGalleryItems(currentItems);
+        if (captionInput) captionInput.value = '';
+        const fileInput = document.getElementById('galleryFileInput');
+        if (fileInput) fileInput.value = '';
+        renderGallery(activeGalleryFilter);
+        showToast('📸', `${addedCount} gambar berhasil dipajang di beranda!`);
+      }
+    }
+
+    function filterGallery(tag) {
+      activeGalleryFilter = tag;
+      document.querySelectorAll('.gal-filter-btn').forEach(btn => {
+        const isMatch = (tag === 'Semua' && btn.textContent.includes('Semua')) || btn.textContent.includes(tag);
+        btn.className = isMatch
+          ? 'gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-espresso-900 text-amber-200 shadow cursor-pointer'
+          : 'gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/85 text-espresso-800 hover:bg-amber-100 cursor-pointer';
+      });
+      renderGallery(tag);
+    }
+
+    function renderGallery(tag = 'Semua') {
+      const grid = document.getElementById('galleryGrid');
+      const countBadge = document.getElementById('galleryCountBadge');
+      if (!grid) return;
+
+      const allItems = getGalleryItems();
+      filteredGalleryCache = tag === 'Semua'
+        ? allItems
+        : allItems.filter(item => item.tag === tag);
+
+      if (countBadge) {
+        countBadge.textContent = `${filteredGalleryCache.length} Gambar di Beranda`;
+      }
+
+      if (filteredGalleryCache.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 px-4 rounded-2xl bg-white/70 border border-amber-200">
+            <p class="font-display font-bold text-espresso-900 text-base">Belum ada gambar di kategori "${escapeHtml(tag)}"</p>
+            <p class="text-xs text-espresso-800/75 mt-1">Yuk upload foto pagi atau karyamu sekarang!</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredGalleryCache.map((item, idx) => `
+        <div class="group relative rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl border border-amber-200/80 transition-all duration-300 flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-stone-200 cursor-pointer" onclick="openLightbox(${idx})">
+            <img src="${item.src}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[11px] font-bold shadow">
+              ${escapeHtml(item.tag)}
+            </span>
+            <button onclick="event.stopPropagation(); deleteGalleryItem('${item.id}')" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-red-600/90 hover:bg-red-700 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer" title="Hapus gambar">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+            <div class="absolute bottom-2.5 left-3 right-3 text-white">
+              <p class="font-display font-bold text-sm leading-snug line-clamp-1">${escapeHtml(item.caption)}</p>
+              <p class="text-[11px] text-amber-200 font-medium">${escapeHtml(item.date || 'Pagi Cerah')}</p>
+            </div>
+          </div>
+          <div class="px-3 py-2 bg-amber-50/80 flex items-center justify-between gap-2 text-xs">
+            <button onclick="openLightbox(${idx})" class="font-bold text-espresso-900 hover:text-amber-600 flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-expand"></i>
+              <span>Lihat Penuh</span>
+            </button>
+            <button onclick="applyHeroBackgroundByIndex(${idx})" class="font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 cursor-pointer" title="Pasang sebagai latar belakang beranda">
+              <i class="fa-solid fa-panorama"></i>
+              <span>Set Wallpaper</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteGalleryItem(id) {
+      const updated = getGalleryItems().filter(item => item.id !== id);
+      saveGalleryItems(updated);
+      renderGallery(activeGalleryFilter);
+      showToast('🗑️', 'Gambar dihapus dari galeri beranda.');
+    }
+
+    function openLightbox(index) {
+      if (!filteredGalleryCache[index]) return;
+      currentLightboxIndex = index;
+      updateLightboxUI();
+      const modal = document.getElementById('lightboxModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function navigateLightbox(step) {
+      if (filteredGalleryCache.length === 0) return;
+      currentLightboxIndex = (currentLightboxIndex + step + filteredGalleryCache.length) % filteredGalleryCache.length;
+      updateLightboxUI();
+    }
+
+    function updateLightboxUI() {
+      const item = filteredGalleryCache[currentLightboxIndex];
+      if (!item) return;
+      const img = document.getElementById('lbImage');
+      const cap = document.getElementById('lbCaption');
+      const tag = document.getElementById('lbTagBadge');
+      const meta = document.getElementById('lbMetaInfo');
+      if (img) img.src = item.src;
+      if (cap) cap.textContent = item.caption;
+      if (tag) tag.textContent = item.tag;
+      if (meta) meta.textContent = `${item.date || 'Koleksi Pagi'} • Erix Rahmanto (@monsterroket)`;
+    }
+
+    function applyHeroBackgroundByIndex(index) {
+      const item = filteredGalleryCache[index];
+      if (item) applyHeroBackground(item.src, true);
+    }
+
+    function setLightboxAsHeroBg() {
+      const item = filteredGalleryCache[currentLightboxIndex];
+      if (item) {
+        applyHeroBackground(item.src, true);
+        closeLightbox();
+      }
+    }
+
+    function applyHeroBackground(src, notify = true) {
+      const bgLayer = document.getElementById('customHeroBgLayer');
+      const bgTint = document.getElementById('customHeroBgTint');
+      const banner = document.getElementById('activeBgBanner');
+      if (bgLayer && bgTint) {
+        bgLayer.style.backgroundImage = `url("${src}")`;
+        bgLayer.classList.remove('opacity-0');
+        bgLayer.classList.add('opacity-100');
+        bgTint.classList.remove('opacity-0');
+        bgTint.classList.add('opacity-100');
+      }
+      if (banner) banner.classList.remove('hidden');
+      try {
+        localStorage.setItem(HERO_BG_STORAGE_KEY, src);
+      } catch (e) {}
+      if (notify) showToast('🖼️', 'Background beranda diperbarui dengan fotomu!');
+    }
+
+    function resetHeroBackground() {
+      const bgLayer = document.getElementById('customHeroBgLayer');
+      const bgTint = document.getElementById('customHeroBgTint');
+      const banner = document.getElementById('activeBgBanner');
+      if (bgLayer && bgTint) {
+        bgLayer.classList.remove('opacity-100');
+        bgLayer.classList.add('opacity-0');
+        bgTint.classList.remove('opacity-100');
+        bgTint.classList.add('opacity-0');
+      }
+      if (banner) banner.classList.add('hidden');
+      try {
+        localStorage.removeItem(HERO_BG_STORAGE_KEY);
+      } catch (e) {}
+      showToast('🌄', 'Background alam pagi dikembalikan.');
+    }
+
+    function exportGalleryJSON() {
+      const items = getGalleryItems();
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `monsterroket-galeri-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('💾', 'Backup JSON galeri berhasil diunduh!');
+    }
+
+    function importGalleryJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error('Format JSON tidak valid');
+          saveGalleryItems(parsed);
+          renderGallery(activeGalleryFilter);
+          showToast('✅', `${parsed.length} foto berhasil dipulihkan dari JSON!`);
+        } catch (err) {
+          showToast('⚠️', 'File JSON tidak valid atau rusak.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // -------------------------------------------------------------------------
+    // G. INITIALIZE ALL COMPONENTS ON WINDOW LOAD
+    // -------------------------------------------------------------------------
+    window.onload = function () {
+      initGalleryFeature();
+      renderApps('Semua');
+      loadNotes();
+      animateLoop();
+    };
+  </script>
+</body>
+</html>
